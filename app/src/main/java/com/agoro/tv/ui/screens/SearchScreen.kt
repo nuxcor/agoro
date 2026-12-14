@@ -52,7 +52,7 @@ import com.agoro.tv.ui.components.StatusPane
 import com.agoro.tv.ui.components.dpadFieldNavigation
 import com.agoro.tv.ui.components.rememberClockFormat
 import com.agoro.tv.ui.components.PosterCard
-import com.agoro.tv.ui.components.ShelfRingRoom
+import com.agoro.tv.ui.components.ShelfBleed
 import com.agoro.tv.ui.components.shelfRingRoom
 import com.agoro.tv.ui.components.SectionTitle
 import com.agoro.tv.ui.components.WideItem
@@ -402,9 +402,9 @@ fun SearchTab(
                 val chipFocus = remember { mutableMapOf<String, FocusRequester>() }
                 val forgetScope = androidx.compose.runtime.rememberCoroutineScope()
                 LazyRow(
-                    modifier = Modifier.focusRestorer().shelfRingRoom(),
+                    modifier = Modifier.focusRestorer().shelfRingRoom(ShelfBleed),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                    contentPadding = PaddingValues(horizontal = ShelfBleed),
                 ) {
                     itemsIndexed(recentSearches, key = { _, q -> q }) { index, past ->
                         CategoryItem(
@@ -500,16 +500,19 @@ fun SearchTab(
                 if (shelf == firstShelf && index == 0) focusRequester(firstBelow) else this
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(20.dp),
-                contentPadding = PaddingValues(bottom = 32.dp),
+                // Bleeds with its rows, as Home's list does: it would clip
+                // them 10dp short of the panel's edge otherwise.
+                modifier = Modifier.shelfRingRoom(ShelfBleed),
+                contentPadding = PaddingValues(start = ShelfBleed, end = ShelfBleed, bottom = 32.dp),
             ) {
                 if (results.movies.isNotEmpty()) {
                     item(key = "movies") {
                         Column {
                             SectionTitle("Movies", results.movies.size)
                             LazyRow(
-                                modifier = Modifier.focusRestorer().shelfRingRoom(),
+                                modifier = Modifier.focusRestorer().shelfRingRoom(ShelfBleed),
                                 horizontalArrangement = Arrangement.spacedBy(14.dp),
-                                contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                                contentPadding = PaddingValues(horizontal = ShelfBleed),
                             ) {
                                 itemsIndexed(results.movies, key = { _, m -> m.id }) { index, movie ->
                                     PosterCard(
@@ -538,9 +541,9 @@ fun SearchTab(
                         Column {
                             SectionTitle("Series", results.series.size)
                             LazyRow(
-                                modifier = Modifier.focusRestorer().shelfRingRoom(),
+                                modifier = Modifier.focusRestorer().shelfRingRoom(ShelfBleed),
                                 horizontalArrangement = Arrangement.spacedBy(14.dp),
-                                contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                                contentPadding = PaddingValues(horizontal = ShelfBleed),
                             ) {
                                 itemsIndexed(results.series, key = { _, s -> s.id }) { index, series ->
                                     PosterCard(
@@ -569,9 +572,9 @@ fun SearchTab(
                         Column {
                             SectionTitle("Live channels", results.channels.size)
                             LazyRow(
-                                modifier = Modifier.focusRestorer().shelfRingRoom(),
+                                modifier = Modifier.focusRestorer().shelfRingRoom(ShelfBleed),
                                 horizontalArrangement = Arrangement.spacedBy(14.dp),
-                                contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                                contentPadding = PaddingValues(horizontal = ShelfBleed),
                             ) {
                                 itemsIndexed(
                                     results.channels,
@@ -729,9 +732,9 @@ private fun SearchStarterRow(
     Column {
         SectionTitle("Highly rated films")
         LazyRow(
-            modifier = Modifier.focusRestorer().shelfRingRoom(),
+            modifier = Modifier.focusRestorer().shelfRingRoom(ShelfBleed),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
-            contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+            contentPadding = PaddingValues(horizontal = ShelfBleed),
         ) {
             itemsIndexed(movies, key = { _, m -> m.id }) { index, movie ->
                 PosterCard(

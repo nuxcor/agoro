@@ -79,7 +79,7 @@ import com.agoro.tv.ui.components.MenuAction
 import com.agoro.tv.ui.components.MetaChip
 import com.agoro.tv.ui.components.PosterCard
 import com.agoro.tv.ui.components.SectionTitle
-import com.agoro.tv.ui.components.ShelfRingRoom
+import com.agoro.tv.ui.components.ShelfBleed
 import com.agoro.tv.ui.components.shelfRingRoom
 import com.agoro.tv.ui.components.StatusAction
 import com.agoro.tv.ui.components.StatusPane
@@ -829,8 +829,12 @@ internal fun HomeLoungeTab(
         LazyColumn(
         state = columnState,
         verticalArrangement = Arrangement.spacedBy(24.dp),
-        contentPadding = PaddingValues(bottom = 32.dp),
+        // The list spends the gutter as well as its rows. A vertical list
+        // clips 30dp outside its own sides, so rows bleeding the full 40
+        // were still sliced 10dp short of the panel's edge.
+        contentPadding = PaddingValues(start = ShelfBleed, end = ShelfBleed, bottom = 32.dp),
         modifier = Modifier
+            .shelfRingRoom(ShelfBleed)
             .fillMaxSize()
             .onPreviewKeyEvent { event ->
                 // UP from the first row goes to the top navigation.
@@ -880,9 +884,9 @@ internal fun HomeLoungeTab(
                 HomeRow.Continue -> Column {
                     SectionTitle("Continue watching")
                     LazyRow(
-                        modifier = shelf.focusRestorer().shelfRingRoom(),
+                        modifier = shelf.focusRestorer().shelfRingRoom(ShelfBleed),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                        contentPadding = PaddingValues(horizontal = ShelfBleed),
                     ) {
                         itemsIndexed(
                             continueRow,
@@ -919,9 +923,9 @@ internal fun HomeLoungeTab(
                     // heading only has to say what these are.
                     SectionTitle("Live games")
                     LazyRow(
-                        modifier = shelf.focusRestorer().shelfRingRoom(),
+                        modifier = shelf.focusRestorer().shelfRingRoom(ShelfBleed),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                        contentPadding = PaddingValues(horizontal = ShelfBleed),
                     ) {
                         // Keyed on the MATCH, not on the slot carrying it.
                         // The rows are folded by fixture now, and which of
@@ -967,9 +971,9 @@ internal fun HomeLoungeTab(
                 HomeRow.Favorites -> Column {
                     SectionTitle("Favorites")
                     LazyRow(
-                        modifier = shelf.focusRestorer().shelfRingRoom(),
+                        modifier = shelf.focusRestorer().shelfRingRoom(ShelfBleed),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                        contentPadding = PaddingValues(horizontal = ShelfBleed),
                     ) {
                         itemsIndexed(favoritesRow, key = { _, c -> c.id }) { index, channel ->
                             ChannelTile(favoritesRow, row, rowIndex, index, channel)
@@ -979,9 +983,9 @@ internal fun HomeLoungeTab(
                 HomeRow.Recents -> Column {
                     SectionTitle("Recent channels")
                     LazyRow(
-                        modifier = shelf.focusRestorer().shelfRingRoom(),
+                        modifier = shelf.focusRestorer().shelfRingRoom(ShelfBleed),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                        contentPadding = PaddingValues(horizontal = ShelfBleed),
                     ) {
                         itemsIndexed(recentsRow, key = { _, c -> c.id }) { index, channel ->
                             ChannelTile(recentsRow, row, rowIndex, index, channel)
@@ -991,9 +995,9 @@ internal fun HomeLoungeTab(
                 HomeRow.StarterMovies -> Column {
                     SectionTitle("Movies")
                     LazyRow(
-                        modifier = shelf.focusRestorer().shelfRingRoom(),
+                        modifier = shelf.focusRestorer().shelfRingRoom(ShelfBleed),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                        contentPadding = PaddingValues(horizontal = ShelfBleed),
                     ) {
                         itemsIndexed(starterMovies, key = { _, m -> m.id }) { index, movie ->
                             MoviePoster(
@@ -1006,9 +1010,9 @@ internal fun HomeLoungeTab(
                 HomeRow.StarterSeries -> Column {
                     SectionTitle("Series")
                     LazyRow(
-                        modifier = shelf.focusRestorer().shelfRingRoom(),
+                        modifier = shelf.focusRestorer().shelfRingRoom(ShelfBleed),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                        contentPadding = PaddingValues(horizontal = ShelfBleed),
                     ) {
                         itemsIndexed(starterSeries, key = { _, x -> x.id }) { index, series ->
                             SeriesPoster(
@@ -1025,9 +1029,9 @@ internal fun HomeLoungeTab(
                     // ACCLAIM_FLOOR.
                     SectionTitle("Highly rated films")
                     LazyRow(
-                        modifier = shelf.focusRestorer().shelfRingRoom(),
+                        modifier = shelf.focusRestorer().shelfRingRoom(ShelfBleed),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                        contentPadding = PaddingValues(horizontal = ShelfBleed),
                     ) {
                         itemsIndexed(acclaimed, key = { _, m -> m.id }) { index, movie ->
                             MoviePoster(
@@ -1050,9 +1054,9 @@ internal fun HomeLoungeTab(
                         // focus anchor that rides on it.
                         SectionTitle("${shelfData.first} series")
                         LazyRow(
-                            modifier = shelf.focusRestorer().shelfRingRoom(),
+                            modifier = shelf.focusRestorer().shelfRingRoom(ShelfBleed),
                             horizontalArrangement = Arrangement.spacedBy(14.dp),
-                            contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                            contentPadding = PaddingValues(horizontal = ShelfBleed),
                         ) {
                             itemsIndexed(shelfData.second, key = { _, x -> x.id }) { index, series ->
                                 SeriesPoster(
@@ -1070,9 +1074,9 @@ internal fun HomeLoungeTab(
                     // costs an app its credibility.
                     SectionTitle("Recently added")
                     LazyRow(
-                        modifier = shelf.focusRestorer().shelfRingRoom(),
+                        modifier = shelf.focusRestorer().shelfRingRoom(ShelfBleed),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
-                        contentPadding = PaddingValues(horizontal = ShelfRingRoom),
+                        contentPadding = PaddingValues(horizontal = ShelfBleed),
                     ) {
                         itemsIndexed(
                             recentlyAdded,

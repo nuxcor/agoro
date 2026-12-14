@@ -261,12 +261,12 @@ object NuxFocus {
      * the CPU for every frame the geometry changes — which, under a 1.06
      * scale tween, is every frame of every focus move, on the one card that
      * is always animating. A 24dp blur of a poster-sized path each frame is
-     * milliseconds on a Cortex-A53. The halo is a handful of concentric
-     * strokes instead: the same soft gold edge, drawn straight from the
+     * milliseconds on a Cortex-A53. The halo is ten concentric hairlines
+     * instead: the same soft edge, drawn straight from the
      * display list.
      */
     val HaloColor = NuxColors.Primary.copy(alpha = 0.30f)
-    val HaloReach = 24.dp
+    val HaloReach = 10.dp
 
     /** Focused containers lift the surface; they never fill with brand gold. */
     val container = NuxColors.SurfaceRaised

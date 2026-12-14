@@ -517,7 +517,7 @@ private fun VodBrowser(
                 .padding(bottom = 10.dp)
                 .focusRequester(categoriesFocus)
                 .focusRestorer()
-                .shelfRingRoom()
+                .shelfRingRoom(com.agoro.tv.ui.components.ShelfBleed)
                 // Tells the shell whether this row holds focus, so it can draw
                 // the right amount of navigation. Raw — the shell debounces
                 // the one-frame blip a LazyRow reports between two children.
@@ -540,12 +540,12 @@ private fun VodBrowser(
             // LazyRow clips its main axis — so the FIRST chip, which is the
             // one focus arrives on, lost the left edge of that fill against
             // the row's own bound and came out with a square corner. The row
-            // measures wider by [ShelfRingRoom] on each side and reports its
+            // measures wider by [ShelfBleed] on each side and reports its
             // original width; the matching content padding puts the resting
             // chips back on the gutter line they were on.
             contentPadding = PaddingValues(
-                start = com.agoro.tv.ui.components.ShelfRingRoom,
-                end = com.agoro.tv.ui.components.ShelfRingRoom + 16.dp,
+                start = com.agoro.tv.ui.components.ShelfBleed,
+                end = com.agoro.tv.ui.components.ShelfBleed,
             ),
         ) {
             itemsIndexed(shown, key = { _, c -> c.id }) { _, category ->
@@ -1023,10 +1023,11 @@ fun SeriesTab(
                 add(Category(id = VOD_NEW, name = VOD_NEW_LABEL))
             }
             addAll(index.seriesCategories.withoutAllShelf())
+            addAll(genreCategories(index.seriesGenres))
+            // After the genres: what is left over comes last, not third.
             if (!index.seriesByCategory[VOD_MORE].isNullOrEmpty()) {
                 add(Category(id = VOD_MORE, name = VOD_MORE_LABEL))
             }
-            addAll(genreCategories(index.seriesGenres))
         }
     }
 
@@ -1078,7 +1079,7 @@ fun SeriesTab(
  */
 internal fun ratingChip(rating: Double): String {
     val tenths = Math.round(rating * 10)
-    return "★ ${tenths / 10}.${kotlin.math.abs(tenths % 10)}"
+    return "${com.agoro.tv.ui.components.RATING_MARK}${tenths / 10}.${kotlin.math.abs(tenths % 10)}"
 }
 
 /**

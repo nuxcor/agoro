@@ -1,5 +1,7 @@
 package com.agoro.tv
 
+import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
 import android.os.Bundle
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
@@ -56,17 +58,24 @@ class MainActivity : ComponentActivity() {
             vm.sources.value == null && SystemClock.uptimeMillis() < splashDeadline
         }
 
-        // Recording/reminder notifications are invisible on 13+ without this.
+        // Asked when the first reminder is set, not on launch. A new install
+        // used to open on a system dialog about notifications, over a sign-in
+        // screen the viewer had not seen yet, for a feature they had not met.
+        lifecycleScope.launch { vm.reminderSet.collect { askForNotifications() } }
+        setContent {
+            NuxTvTheme {
+                AppRoot(vm)
+            }
+        }
+    }
+
+    /** Reminders are invisible on Android 13+ without this. */
+    private fun askForNotifications() {
         if (android.os.Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
             android.content.pm.PackageManager.PERMISSION_GRANTED
         ) {
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 100)
-        }
-        setContent {
-            NuxTvTheme {
-                AppRoot(vm)
-            }
         }
     }
 

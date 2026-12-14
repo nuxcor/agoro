@@ -475,7 +475,7 @@ internal fun SettingsTab(
                 }
                 WideItem(
                     title = if (parentalPin.isNullOrBlank()) "Set a PIN" else "Change or remove PIN",
-                    subtitle = if (parentalPin.isNullOrBlank()) "Off — nothing is hidden"
+                    subtitle = if (parentalPin.isNullOrBlank()) "Off"
                     else "On — ${restricted.size} categories are locked",
                     leading = {
                         Icon(

@@ -1413,8 +1413,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setParentalPin(pin: String?) = viewModelScope.launch { playerPrefs.setParentalPin(pin) }
 
+    private val _reminderSet = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    /** A reminder was just set, which is the moment notifications start to matter. */
+    val reminderSet: kotlinx.coroutines.flow.SharedFlow<Unit> = _reminderSet
+
     fun scheduleReminder(channel: LiveChannel, program: EpgProgram) {
         RecordingScheduler.scheduleReminder(getApplication(), channel.displayName, program)
+        _reminderSet.tryEmit(Unit)
     }
 
     /**

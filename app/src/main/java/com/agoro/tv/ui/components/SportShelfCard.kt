@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -129,7 +131,7 @@ fun SportShelfCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    Crest(event.homeCrest, event.home)
+                    ClubCrest(event.homeCrest, event.home, CREST_SIZE, MaterialTheme.typography.titleLarge)
                     // The word between two 72dp badges. At the metadata floor
                     // it read as a smudge rather than as the thing that makes
                     // the two crests a fixture.
@@ -138,7 +140,7 @@ fun SportShelfCard(
                         style = MaterialTheme.typography.labelLarge,
                         color = NuxColors.OnSurfaceDim,
                     )
-                    Crest(event.awayCrest, event.away)
+                    ClubCrest(event.awayCrest, event.away, CREST_SIZE, MaterialTheme.typography.titleLarge)
                 }
                 if (progress != null && progress > 0f) {
                     ProgressTrack(progress, Modifier.align(Alignment.BottomStart))
@@ -178,18 +180,35 @@ fun SportShelfCard(
  * container, and [Artwork]'s own slab would draw a second box inside the
  * first. Fit, not Crop: a crest cropped to a square is a crest with its
  * edges cut off.
+ *
+ * ESPN keeps a second drawing of most badges for dark backgrounds, and this
+ * app is one: Juventus is a black J, and on a charcoal card it was a smudge.
+ * The few clubs without one fall back to the ordinary badge.
  */
 @Composable
-private fun Crest(url: String?, club: String) {
+internal fun ClubCrest(
+    url: String?,
+    club: String,
+    size: androidx.compose.ui.unit.Dp,
+    monogramStyle: androidx.compose.ui.text.TextStyle,
+) {
+    val dark = remember(url) { darkCrest(url) }
+    var darkFailed by remember(url) { mutableStateOf(false) }
+    val useDark = dark != null && !darkFailed
     Artwork(
-        imageUrl = url,
+        imageUrl = if (useDark) dark else url,
         title = club,
         contentScale = ContentScale.Fit,
-        modifier = Modifier.size(CREST_SIZE),
-        // Scales with the box. A club with no crest falls back to its
-        // initials, and initials held at the old size inside a bigger badge
-        // are the one case that would come out looking SMALLER than before.
-        monogramStyle = MaterialTheme.typography.titleLarge,
+        modifier = Modifier.size(size),
+        // Scales with the box: a club with no crest falls back to its initials.
+        monogramStyle = monogramStyle,
         background = Color.Transparent,
+        onFailed = { if (useDark) darkFailed = true },
     )
 }
+
+private val ESPN_BADGE = Regex("(a\\.espncdn\\.com/i/teamlogos/(?:soccer|nfl|nba))/500/")
+
+/** The dark-background drawing of an ESPN badge, or null for any other url. */
+internal fun darkCrest(url: String?): String? =
+    url?.takeIf { ESPN_BADGE.containsMatchIn(it) }?.replace(ESPN_BADGE, "\$1/500-dark/")

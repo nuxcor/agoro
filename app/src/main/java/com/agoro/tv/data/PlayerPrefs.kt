@@ -138,6 +138,8 @@ class PlayerPrefs(private val context: Context) {
     private val aspectOverridesKey = stringPreferencesKey("aspect_overrides")
     private val audioLangKey = stringPreferencesKey("preferred_audio_lang")
     private val subtitleLangKey = stringPreferencesKey("preferred_subtitle_lang")
+    private val subtitlesOnKey =
+        androidx.datastore.preferences.core.booleanPreferencesKey("subtitles_on")
     private val vodSpeedKey = stringPreferencesKey("vod_speed")
     private val keyHintsVersionKey = stringPreferencesKey("key_hints_version")
     private val menuHintSeenKey = stringPreferencesKey("menu_hint_seen")
@@ -874,15 +876,34 @@ class PlayerPrefs(private val context: Context) {
         }
     }
 
-    /** Preferred subtitle language; null means "off unless asked". */
-    val preferredSubtitleLanguage: Flow<String?> = context.playerDataStore.data.map { prefs ->
-        prefs[subtitleLangKey]?.takeIf { it.isNotBlank() }
+    /**
+     * @param on null when the viewer has never said; the TV's own caption
+     * setting answers then.
+     */
+    data class SubtitleChoice(val on: Boolean?, val language: String?)
+
+    /**
+     * Whether subtitles are on, and in what, as two facts.
+     *
+     * The language used to carry both: present meant on, absent meant off. So
+     * a track that names no language — every broadcast caption, plenty of
+     * films — could be turned on but never remembered, and turning subtitles
+     * off forgot which language the viewer reads.
+     */
+    val subtitleChoice: Flow<SubtitleChoice> = context.playerDataStore.data.map { prefs ->
+        val language = prefs[subtitleLangKey]?.takeIf { it.isNotBlank() }
+        SubtitleChoice(
+            // A language saved before the switch existed meant "on".
+            on = prefs[subtitlesOnKey] ?: if (language != null) true else null,
+            language = language,
+        )
     }
 
-    suspend fun setPreferredSubtitleLanguage(language: String?) {
+    /** A null [language] leaves the remembered one alone. */
+    suspend fun setSubtitles(on: Boolean, language: String? = null) {
         context.playerDataStore.edit { prefs ->
-            if (language.isNullOrBlank()) prefs.remove(subtitleLangKey)
-            else prefs[subtitleLangKey] = language
+            prefs[subtitlesOnKey] = on
+            if (!language.isNullOrBlank()) prefs[subtitleLangKey] = language
         }
     }
 
@@ -947,6 +968,7 @@ class PlayerPrefs(private val context: Context) {
         val aspectOverrides: Map<String, Int> = emptyMap(),
         val preferredAudioLang: String? = null,
         val preferredSubtitleLang: String? = null,
+        val subtitlesOn: Boolean? = null,
         val vodSpeed: Float = 1f,
     )
 
@@ -970,6 +992,7 @@ class PlayerPrefs(private val context: Context) {
             } ?: emptyMap(),
             preferredAudioLang = prefs[audioLangKey]?.takeIf { it.isNotBlank() },
             preferredSubtitleLang = prefs[subtitleLangKey]?.takeIf { it.isNotBlank() },
+            subtitlesOn = prefs[subtitlesOnKey],
             vodSpeed = prefs[vodSpeedKey]?.toFloatOrNull() ?: 1f,
         )
         return json.encodeToString(backup)
@@ -989,6 +1012,8 @@ class PlayerPrefs(private val context: Context) {
                 ?: prefs.remove(audioLangKey)
             backup.preferredSubtitleLang?.let { prefs[subtitleLangKey] = it }
                 ?: prefs.remove(subtitleLangKey)
+            backup.subtitlesOn?.let { prefs[subtitlesOnKey] = it }
+                ?: prefs.remove(subtitlesOnKey)
             prefs[vodSpeedKey] = backup.vodSpeed.toString()
         }
         return backup.sources

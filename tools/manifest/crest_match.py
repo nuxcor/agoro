@@ -297,6 +297,23 @@ def build_index(tree_path, base_url, folders=None):
     return idx, tok
 
 
+# Badges drawn for white paper. The app puts them on charcoal, where a navy or
+# black mark is a hole: Tottenham and Juventus read as missing artwork. Found by
+# measuring all 217 badges and looking at the darkest ones on the card's own
+# colour; the reds that measured as dark (Forest, Liverpool, Cardinals) read
+# perfectly well and keep the repository's drawing. ESPN keeps a second version
+# of each for dark backgrounds, and the app already fetches from there.
+ESPN_LOGOS = "https://a.espncdn.com/i/teamlogos/"
+ON_DARK = {
+    EURO_RAW + "logos/England%20-%20Premier%20League/Tottenham%20Hotspur.png":
+        ESPN_LOGOS + "soccer/500-dark/367.png",
+    EURO_RAW + "logos/Italy%20-%20Serie%20A/Juventus%20FC.png":
+        ESPN_LOGOS + "soccer/500-dark/111.png",
+    US_RAW + "NFL/giants.png": ESPN_LOGOS + "nfl/500-dark/nyg.png",
+    US_RAW + "NBA/bulls.png": ESPN_LOGOS + "nba/500-dark/chi.png",
+}
+
+
 # The near-miss floor. Chosen against the roster: it admits the accent and
 # punctuation variants and rejects Inter Miami -> Inter Milan (0.85) and
 # Wolfsburg -> Wolfsberger AC. Loosening it does not add coverage, it adds
@@ -412,6 +429,7 @@ def main():
                 url = resolve(club, espn, espn_tok, ESPN_ALIAS)
                 if url:
                     from_espn += 1
+            url = ON_DARK.get(url, url)
             if url:
                 # Both keys. The scoped one is what the app prefers and is the
                 # only one that can be right for a shared nickname; the bare one

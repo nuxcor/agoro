@@ -204,7 +204,7 @@ internal fun PlayerControls(
             if (hasPlaylist) {
                 ControlButton(
                     Icons.AutoMirrored.Filled.List,
-                    "Channels",
+                    if (isLive) "Channels" else "Episodes",
                     onChannels,
                     modifier = if (isLive && !livePaused) Modifier.focusRequester(playFocus)
                     else Modifier,
@@ -235,7 +235,11 @@ internal fun PlayerControls(
                     else Icons.Default.SubtitlesOff,
                     label = "Subtitles",
                     onClick = onToggleSubtitles,
-                    showLabel = labelled,
+                    // Named on a film too, where the rest of the row is
+                    // glyphs: it is the one control here viewers go hunting
+                    // for, and a small speech box beside two others is how
+                    // they missed it.
+                    showLabel = true,
                     // Gold while on, the way the selected tab is gold: this is
                     // the one button in the row with a state to report rather
                     // than an action to offer.

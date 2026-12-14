@@ -69,7 +69,6 @@ import com.agoro.tv.ui.components.MetaChip
 import com.agoro.tv.ui.components.NuxFormat
 import com.agoro.tv.ui.components.ShelfRingRoom
 import com.agoro.tv.ui.components.shelfRingRoom
-import com.agoro.tv.ui.components.RatingStars
 import com.agoro.tv.ui.components.EpisodeRow
 import com.agoro.tv.ui.theme.NuxColors
 import com.agoro.tv.ui.theme.Space
@@ -166,19 +165,15 @@ fun MovieDetailScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOfNotNull(
                     yearChip,
+                    // A score the app will stand behind, or no score. See
+                    // [NuxFormat.ratingWorthShowing].
+                    movie.rating
+                        ?.takeIf { NuxFormat.ratingWorthShowing(it, movie.voteCount) }
+                        ?.let(::ratingChip),
                     movie.durationText?.let(::prettyDuration),
                     movie.genre,
                 ).forEach { chip -> MetaChip(chip, accent = chip == yearChip) }
             }
-            // A score the app will stand behind, or no score — see
-            // [NuxFormat.ratingWorthShowing]. "★ 1.0" off five votes is not a
-            // rating, and printing it says the app cannot tell the difference.
-            movie.rating
-                ?.takeIf { NuxFormat.ratingWorthShowing(it, movie.voteCount) }
-                ?.let { rating ->
-                    Spacer(Modifier.height(10.dp))
-                    RatingStars(rating = rating)
-                }
 
             // Actions sit above the synopsis: they are why the page exists, and
             // below the fold the first D-pad press would scroll the title away.
@@ -721,16 +716,15 @@ private fun SeriesHero(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOfNotNull(
                     yearChip,
+                    // A score the app will stand behind, or no score. See
+                    // [NuxFormat.ratingWorthShowing].
+                    series.rating
+                        ?.takeIf { NuxFormat.ratingWorthShowing(it, series.voteCount) }
+                        ?.let(::ratingChip),
                     episodeCount?.let { if (it == 1) "1 episode" else "$it episodes" },
                     series.genre,
                 ).forEach { chip -> MetaChip(chip, accent = chip == yearChip) }
             }
-            series.rating
-                ?.takeIf { NuxFormat.ratingWorthShowing(it, series.voteCount) }
-                ?.let { rating ->
-                    Spacer(Modifier.height(6.dp))
-                    RatingStars(rating = rating)
-                }
             // See the movie page: also applied at the parse, and repeated
             // here for the catalogues cached before it was.
             val plot = remember(series.plot) { PlotText.preferred(series.plot) }

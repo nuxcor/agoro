@@ -84,6 +84,10 @@ data class Track(
      * and persist the viewer's preferred audio/subtitle language.
      */
     val language: String? = null,
+    /** A subtitle track that only covers foreign lines, blank otherwise. */
+    val forced: Boolean = false,
+    /** Broadcast closed captions carried inside the picture, not a track of their own. */
+    val captions: Boolean = false,
 )
 
 /**
@@ -213,6 +217,15 @@ interface PlayerEngine {
 
     fun selectAudioTrack(id: String)
 
+    /**
+     * True once this item has drawn at least one subtitle.
+     *
+     * Broadcast captions have to be offered before anyone knows the channel
+     * sends any, so this is how the player tells a channel with captions from
+     * one that merely could have had them.
+     */
+    val hasShownCues: Boolean
+
     /** null disables subtitles. */
     fun selectTextTrack(id: String?)
 
@@ -260,6 +273,15 @@ interface PlayerEngine {
          */
         fun onItemEnded(index: Int, durationMs: Long) {}
         fun onPlayingChanged(playing: Boolean, buffering: Boolean)
+
+        /**
+         * The stream's tracks, or which of them are selected, changed.
+         *
+         * A selection is applied on the player's own thread, so reading
+         * [textTracks] straight after [selectTextTrack] returns the state from
+         * BEFORE it. Anything that draws the selection has to wait for this.
+         */
+        fun onTracksChanged() {}
         /**
          * @param message the reason, in words a viewer can act on.
          * @param fault whose fault it was, which is what picks the rung; see
