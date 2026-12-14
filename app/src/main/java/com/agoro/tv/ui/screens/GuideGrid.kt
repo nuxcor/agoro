@@ -1012,7 +1012,11 @@ internal fun GuideGrid(
                         drawContent()
                     }
                 }
-                .background(NuxColors.Primary)
+                // Faint, under its full-strength dot: it crosses the title and
+                // time of every programme on now, and at full strength it
+                // struck them out. The dot, the ruler's slot and each cell's
+                // own bar still say where now is.
+                .background(NuxColors.Primary.copy(alpha = 0.4f))
         )
         Box(
             modifier = Modifier
@@ -1963,7 +1967,13 @@ private fun ProgramCell(
                         val startPx = startMinutesFromWindow * perMinPx
                         val maxPin =
                             (widthMinutes * perMinPx - 120.dp.toPx()).coerceAtLeast(0f)
-                        if (timelineScroll.value - startPx <= maxPin) drawContent()
+                        // The text starts 8dp inside the cell, so nothing is
+                        // cut until it has slid that far. Without the slack a
+                        // half-hour cell (118dp, no room to pin at all) went
+                        // blank one pixel past its start — every half-hour
+                        // programme on now, whenever the lane's resting scroll
+                        // rounded up.
+                        if (timelineScroll.value - startPx <= maxPin + 8.dp.toPx()) drawContent()
                     }
                     // Nothing above, 4dp below: the progress bar draws inside
                     // the bottom inset instead of across the time line, and the

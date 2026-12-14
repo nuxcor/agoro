@@ -95,6 +95,13 @@ private val RestingBorder = NuxBorders.restingCard
 internal val ShelfRingRoom = 14.dp
 
 /**
+ * [ShelfRingRoom] for a shelf of posters or cards: the whole gutter, so the row
+ * runs off the panel's edge. At 14dp the last card was sliced by an invisible
+ * wall 26dp short of it, which reads as a fault rather than as "there is more".
+ */
+internal val ShelfBleed = Space.gutter
+
+/**
  * Spends the screen's TV-safe gutter, so a pane runs to the panel's edge.
  *
  * Every screen sits inside [Space.gutter] of horizontal padding, which is
@@ -232,6 +239,8 @@ fun Artwork(
      * which is exactly what it looks like.
      */
     background: Color = NuxColors.SurfaceVariant,
+    /** Called when [imageUrl] will not load, for a caller with a second one to try. */
+    onFailed: (() -> Unit)? = null,
 ) {
     val monogram = remember(title) {
         title.split(" ").take(2).mapNotNull { it.firstOrNull()?.uppercase() }.joinToString("")
@@ -306,7 +315,7 @@ fun Artwork(
                 error = NothingPainter,
                 // A stale logo is worse than no logo: it mislabels what the
                 // viewer is watching. Fall back to the monogram instead.
-                onError = { failed = true },
+                onError = { failed = true; onFailed?.invoke() },
                 onSuccess = { state ->
                     if (state.result.dataSource == coil3.decode.DataSource.MEMORY_CACHE) {
                         covered = true
@@ -357,8 +366,12 @@ fun Modifier.focusHalo(
     // an arrival request has to get through. A draw modifier is inert.
     this
         .drawWithCache {
-            val reach = NuxFocus.HaloReach.toPx()
-            val rings = 6
+            // One ring per dp, fading on a curve. Six rings over 24dp drew as
+            // six visible bands on a real panel, reaching across the heading
+            // above and the neighbouring card and cut square by the row's
+            // edge. A halo that shows its steps is worse than none.
+            val step = 1.dp.toPx()
+            val rings = (NuxFocus.HaloReach.toPx() / step).toInt()
             // The card's scaled footprint, centred on its rest bounds.
             val grow = (scale - 1f) / 2f
             val dx = size.width * grow
@@ -367,8 +380,9 @@ fun Modifier.focusHalo(
             onDrawBehind {
                 if (!focused.value) return@onDrawBehind
                 for (i in 0 until rings) {
-                    val inset = reach * (i + 1) / rings
-                    val alpha = NuxFocus.HaloColor.alpha * (1f - i.toFloat() / rings)
+                    val inset = step * (i + 0.5f)
+                    val fade = 1f - i.toFloat() / rings
+                    val alpha = NuxFocus.HaloColor.alpha * fade * fade
                     drawRoundRect(
                         color = NuxFocus.HaloColor.copy(alpha = alpha),
                         topLeft = androidx.compose.ui.geometry.Offset(-dx - inset, -dy - inset),
@@ -377,7 +391,7 @@ fun Modifier.focusHalo(
                             size.height + 2 * (dy + inset),
                         ),
                         cornerRadius = androidx.compose.ui.geometry.CornerRadius(radius + inset),
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = reach / rings + 0.5f),
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = step),
                     )
                 }
             }
@@ -682,50 +696,43 @@ fun WideItem(
     }
 }
 
+/**
+ * One fact about a title. Every chip is the same height whatever is in it.
+ *
+ * A rating's star is drawn, not typed: TV system fonts have no ★, and the
+ * fallback face that does is taller, so the rating stood a few pixels proud of
+ * the chips either side of it.
+ */
 @Composable
 fun MetaChip(text: String, accent: Boolean = false) {
-    Box(
+    val color = if (accent) NuxColors.Primary else NuxColors.OnSurfaceDim
+    val starred = text.startsWith(RATING_MARK)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Space.xs),
         modifier = Modifier
             .clip(ChipShape)
             .background(NuxColors.SurfaceVariant)
             .padding(horizontal = 12.dp, vertical = 6.dp)
     ) {
+        if (starred) {
+            Icon(
+                imageVector = Icons.Default.Star,
+                contentDescription = null,
+                tint = color,
+                modifier = Modifier.size(16.dp),
+            )
+        }
         Text(
-            text = text,
+            text = if (starred) text.removePrefix(RATING_MARK) else text,
             style = MaterialTheme.typography.labelMedium,
-            color = if (accent) NuxColors.Primary else NuxColors.OnSurfaceDim,
+            color = color,
         )
     }
 }
 
-/**
- * Rating as a number with a single star — glyph rows render as tofu on TVs.
- *
- * No vote count. "8.0  1,671 votes" showed a viewer the arithmetic behind a
- * score they either trust or ignore; the count only ever mattered as a reason
- * to DOUBT the score, and that judgement now happens before the call, in
- * [NuxFormat.ratingWorthShowing]. A rating that reaches the screen is one the
- * app stands behind, so it arrives alone.
- */
-@Composable
-fun RatingStars(rating: Double) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Space.s),
-    ) {
-        Icon(
-            imageVector = Icons.Default.Star,
-            contentDescription = null,
-            tint = NuxColors.Primary,
-            modifier = Modifier.size(22.dp),
-        )
-        Text(
-            text = "%.1f".format(rating),
-            style = MaterialTheme.typography.titleMedium,
-            color = NuxColors.OnSurface,
-        )
-    }
-}
+/** How a chip's text says it is a rating; [MetaChip] draws the star itself. */
+internal const val RATING_MARK = "★ "
 
 @Composable
 fun SectionTitle(text: String, count: Int? = null, modifier: Modifier = Modifier) {

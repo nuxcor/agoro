@@ -268,12 +268,21 @@ internal fun CatchupOverlay(
 @Composable
 internal fun TracksOverlay(
     engine: PlayerEngine,
+    /** Moves when the engine has applied a selection; see PlayerSession. */
+    tracksTick: Int,
     onAudioSelected: (Track) -> Unit,
     onSubtitleSelected: (Track?) -> Unit,
 ) {
     var audio by remember { mutableStateOf(engine.audioTracks()) }
     var text by remember { mutableStateOf(engine.textTracks()) }
     val firstFocus = remember { FocusRequester() }
+    // Ranked, so a film with thirty languages opens on the ones this viewer
+    // can read. Ranked once per set of tracks and not per selection: a list
+    // that re-sorted under the press would move the row out from under it.
+    val subtitles = remember(text.map { it.id }) { rankSubtitles(text, preferred = null).map { it.id } }
+        .mapNotNull { id -> text.firstOrNull { it.id == id } }
+    // One soundtrack is nothing to choose, so this was opened for subtitles.
+    val openOnAudio = audio.size > 1 || text.isEmpty()
     // Keyed on there being a row to land on, not on Unit. Opened in the beat
     // before the stream reports its tracks, both columns are notes, nothing
     // is focusable, and a one-shot request spent its retries on an empty
@@ -292,7 +301,7 @@ internal fun TracksOverlay(
         }
     }
 
-    fun refresh() {
+    LaunchedEffect(tracksTick) {
         audio = engine.audioTracks()
         text = engine.textTracks()
     }
@@ -320,12 +329,11 @@ internal fun TracksOverlay(
                     itemsIndexed(audio, key = { _, track -> "a:${track.id}" }) { index, track ->
                         TrackRow(
                             track = track,
-                            modifier = if (index == 0) Modifier.focusRequester(firstFocus)
+                            modifier = if (index == 0 && openOnAudio) Modifier.focusRequester(firstFocus)
                             else Modifier,
                         ) {
                             engine.selectAudioTrack(track.id)
                             onAudioSelected(track)
-                            refresh()
                         }
                     }
                 }
@@ -337,24 +345,19 @@ internal fun TracksOverlay(
                     item(key = "subs-off") {
                         TrackRow(
                             track = Track("off", "Off", selected = text.none { it.selected }),
-                            // The anchor when the stream carries one soundtrack
-                            // and several subtitle tracks, which is most films:
-                            // the audio column has nothing focusable in it, and
-                            // an arrival request that lands nowhere leaves the
-                            // panel deaf to everything but BACK.
-                            modifier = if (audio.isEmpty()) Modifier.focusRequester(firstFocus)
+                            // The anchor when the stream carries one soundtrack,
+                            // which is most films. See openOnAudio.
+                            modifier = if (!openOnAudio) Modifier.focusRequester(firstFocus)
                             else Modifier,
                         ) {
                             engine.selectTextTrack(null)
                             onSubtitleSelected(null)
-                            refresh()
                         }
                     }
-                    items(text, key = { "t:${it.id}" }) { track ->
+                    items(subtitles, key = { "t:${it.id}" }) { track ->
                         TrackRow(track = track) {
                             engine.selectTextTrack(track.id)
                             onSubtitleSelected(track)
-                            refresh()
                         }
                     }
                 }

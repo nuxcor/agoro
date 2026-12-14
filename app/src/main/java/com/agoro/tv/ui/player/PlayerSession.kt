@@ -69,9 +69,21 @@ internal fun languageMatches(trackLanguage: String?, preferred: String?): Boolea
     return a == b
 }
 
+/**
+ * ISO-639-2 has two codes for these languages. Matroska files tend to carry
+ * the first; Java's locales only know the second.
+ */
+private val BIBLIOGRAPHIC_LANGUAGES = mapOf(
+    "alb" to "sqi", "arm" to "hye", "baq" to "eus", "bur" to "mya", "chi" to "zho",
+    "cze" to "ces", "dut" to "nld", "fre" to "fra", "geo" to "kat", "ger" to "deu",
+    "gre" to "ell", "ice" to "isl", "mac" to "mkd", "mao" to "mri", "may" to "msa",
+    "per" to "fas", "rum" to "ron", "slo" to "slk", "tib" to "bod", "wel" to "cym",
+)
+
 private fun normalizeLanguage(raw: String?): String? {
     val text = raw?.trim()?.lowercase(Locale.ROOT)?.takeIf { it.isNotBlank() } ?: return null
     if (text.length in 2..3 && text.all { it.isLetter() }) {
+        BIBLIOGRAPHIC_LANGUAGES[text]?.let { return it }
         return runCatching { Locale(text).isO3Language }.getOrNull()?.takeIf { it.isNotBlank() }
             ?: text
     }
@@ -499,7 +511,18 @@ class PlayerSession internal constructor(
             field = value
         }
 
+    /**
+     * Bumped when the engine reports a track change. Whatever draws the
+     * subtitle state reads it on this: the engine applies a selection after
+     * the call that asked for it has returned.
+     */
+    var tracksTick: Int by mutableIntStateOf(0)
+
     internal val listener = object : PlayerEngine.Listener {
+        override fun onTracksChanged() {
+            tracksTick++
+        }
+
         override fun onItemChanged(index: Int) {
             // A genuinely new item restarts the failure ladder; the same index
             // arrives again on every reconnect (the engine re-announces it

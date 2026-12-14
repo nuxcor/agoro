@@ -119,7 +119,16 @@ private class IptvMediaSourceFactory(
 
     private val progressive = DefaultMediaSourceFactory(
         dataSourceFactory,
-        DefaultExtractorsFactory().setTsExtractorFlags(tsFlagsFor(profile)),
+        DefaultExtractorsFactory()
+            .setTsExtractorFlags(tsFlagsFor(profile))
+            // Broadcast captions ride inside the video, and media3 only looks
+            // for them on a raw .ts when the stream's tables declare them.
+            // Restreamed channels almost never carry that declaration over, so
+            // live TV (which this app plays as .ts) offered no captions at
+            // all. This is the same answer the HLS path below already gives.
+            .setTsSubtitleFormats(
+                listOf(Format.Builder().setSampleMimeType(MimeTypes.APPLICATION_CEA608).build())
+            ),
     )
 
     private val hls = HlsMediaSource.Factory(dataSourceFactory)

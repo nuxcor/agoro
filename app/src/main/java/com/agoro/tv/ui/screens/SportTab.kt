@@ -13,7 +13,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
-import com.agoro.tv.ui.components.Artwork
+import com.agoro.tv.ui.components.ClubCrest
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -201,12 +201,9 @@ private fun FixturesSkeleton() {
 /** One outlined fixture: the status column, then the two clubs about the "v". */
 @Composable
 private fun SkeletonFixtureRow(sweep: State<Float>, gapAbove: Dp) {
-    // Same skeleton the real row is: two crests at the leading edge, the two
-    // clubs, the status at the trailing edge. It used to lead with the status
-    // column, which is where the status was BEFORE the crests took that edge —
-    // so the list arrived by shrinking its leading block 96dp to 66dp and
-    // growing a status column out of nothing on the right. A skeleton the real
-    // list has to jump out of is worse than no skeleton.
+    // Same shape the real row is: each club's bar beside its own crest, the
+    // crests meeting in the middle, the status at the trailing edge. A
+    // skeleton the real list has to jump out of is worse than no skeleton.
     Row(
         modifier = Modifier
             .padding(top = gapAbove)
@@ -214,17 +211,12 @@ private fun SkeletonFixtureRow(sweep: State<Float>, gapAbove: Dp) {
             .padding(horizontal = Space.m, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = Modifier.width(CrestColumnWidth),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            SkeletonBar(width = CrestSize, height = CrestSize, sweep = sweep)
-            SkeletonBar(width = CrestSize, height = CrestSize, sweep = sweep)
-        }
-        Spacer(Modifier.width(Space.m))
         SkeletonBar(width = 128.dp, height = 14.dp, sweep = sweep, modifier = Modifier.weight(1f))
-        Spacer(Modifier.width(Space.m + 8.dp))
+        Spacer(Modifier.width(Space.m))
+        SkeletonBar(width = CrestSize, height = CrestSize, sweep = sweep)
+        Spacer(Modifier.width(Space.l))
+        SkeletonBar(width = CrestSize, height = CrestSize, sweep = sweep)
+        Spacer(Modifier.width(Space.m))
         SkeletonBar(width = 128.dp, height = 14.dp, sweep = sweep, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(Space.m))
         Box(Modifier.width(StatusColumnWidth), contentAlignment = Alignment.CenterEnd) {
@@ -607,59 +599,6 @@ private val StatusColumnWidth = 96.dp
 private val CrestSize = 40.dp
 
 /**
- * The badge block, fixed so the clubs line up down the page exactly as they do
- * against the status column on the other side. Two crests and the gap between.
- */
-private val CrestColumnWidth = CrestSize * 2 + 6.dp
-
-/**
- * The two clubs' badges, home then away.
- *
- * [Artwork] and not a bare AsyncImage, because these URLs 404 routinely — the
- * crest index is matched by name against two public repositories and a club
- * that was renamed or promoted out of a covered league simply is not there —
- * and Artwork already owns that: transparent placeholder, no stale pixels
- * carried into a reused row, and a monogram when the image never arrives.
- *
- * The monogram is why a missing crest is a soft failure rather than a hole.
- * MLS has no crest source worth using, so all 32 of its clubs land here, and
- * "Atlanta United" reading as AU beside "Austin FC" as AF still lines up and
- * still tells a viewer which row is which.
- */
-@Composable
-private fun Crests(
-    home: String,
-    away: String,
-    homeCrest: String?,
-    awayCrest: String?,
-) {
-    Row(
-        modifier = Modifier.width(CrestColumnWidth),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Crest(home, homeCrest)
-        Crest(away, awayCrest)
-    }
-}
-
-@Composable
-private fun Crest(club: String, url: String?) {
-    Artwork(
-        imageUrl = url,
-        title = club,
-        // Fit, not Crop: a crest is a transparent PNG with its own margins and
-        // cropping one cuts the badge. Transparent background for the same
-        // reason the guide chips use one — a slab behind a round crest draws a
-        // square nobody asked for.
-        contentScale = ContentScale.Fit,
-        background = Color.Transparent,
-        monogramStyle = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.size(CrestSize),
-    )
-}
-
-/**
  * One fixture. Takes strings, not the event and the clock: every parameter
  * here is stable and compared by value, so a row whose label did not change
  * this minute is skipped outright.
@@ -703,14 +642,10 @@ private fun FixtureRow(
                 .padding(horizontal = Space.m, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The crests lead, the way they do on a broadcaster's own
-            // fixture list: two badges are recognised across a room at a
-            // glance, where two names have to be read.
-            Crests(home, away, homeCrest, awayCrest)
-            Spacer(Modifier.width(Space.m))
-            // Home right, away left, the "v" between them: the clubs sit on a
-            // common axis so a column of fixtures reads down rather than
-            // ragged.
+            // Each badge stands beside its own club, meeting in the middle.
+            // Both used to lead the row, which left them a third of the screen
+            // from the names they belong to. Home right, away left: the clubs
+            // sit on a common axis so a column of fixtures reads down.
             Text(
                 text = home,
                 style = MaterialTheme.typography.titleMedium,
@@ -719,12 +654,16 @@ private fun FixtureRow(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
+            Spacer(Modifier.width(Space.m))
+            ClubCrest(homeCrest, home, CrestSize, MaterialTheme.typography.titleMedium)
             Text(
                 text = "v",
                 style = MaterialTheme.typography.labelLarge,
                 color = NuxColors.OnSurfaceDim,
-                modifier = Modifier.padding(horizontal = Space.m),
+                modifier = Modifier.padding(horizontal = Space.s),
             )
+            ClubCrest(awayCrest, away, CrestSize, MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.width(Space.m))
             Text(
                 text = away,
                 style = MaterialTheme.typography.titleMedium,

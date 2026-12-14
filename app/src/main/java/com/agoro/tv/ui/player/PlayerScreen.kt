@@ -655,36 +655,107 @@ fun PlayerScreen(vm: MainViewModel, onExit: () -> Unit) {
         }
     }
 
-    // Preferred audio/subtitle language, applied once per item as soon as the
-    // stream announces its tracks (they appear a beat after it opens).
+    // Re-read when the ENGINE says the tracks moved, never when a press lands:
+    // ExoPlayer applies a selection after the call returns, so the old read on
+    // the press saw the state before it. The button stayed "off", the viewer
+    // pressed again, and the second press turned the subtitles straight off.
+    val textTracks = remember(engine, session.currentIndex, session.tracksTick) {
+        engine.textTracks()
+    }
+
+    // True once the viewer has picked subtitles on THIS title. From then on
+    // the carry-over below leaves them alone.
+    var subtitlesChosen by remember(engine, session.currentIndex) { mutableStateOf(false) }
+
+    // Subtitles carry from one title to the next. Keyed on the tracks rather
+    // than polled for ten seconds, because a live mux can announce its text
+    // track later than that and a slow film opens later than that.
+    LaunchedEffect(engine, session.currentIndex, session.tracksTick, session.pendingTuneIndex) {
+        if (session.pendingTuneIndex != null || textTracks.isEmpty()) return@LaunchedEffect
+        val choice = prefs.subtitleChoice.first()
+        val carried = carriedSubtitles(
+            tracks = textTracks,
+            on = choice.on,
+            systemCaptions = systemCaptionsOn(context),
+            preferred = choice.language,
+            chosen = subtitlesChosen,
+        )
+        when (carried) {
+            is CarriedSubtitles.Show -> engine.selectTextTrack(carried.track.id)
+            CarriedSubtitles.TurnOff -> engine.selectTextTrack(null)
+            CarriedSubtitles.Leave -> Unit
+        }
+    }
+
+    var captionCheck by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+
+    /**
+     * One press, from the button or the remote's CC key. It says what it did:
+     * a film can go minutes without a line, and silence after a press is what
+     * sent viewers back to press it again.
+     */
+    fun toggleSubtitles() {
+        captionCheck?.cancel()
+        val tracks = engine.textTracks()
+        // Still opening, so nobody knows yet what the stream carries. Saying
+        // "no subtitles" here was wrong as often as not; the press is kept as
+        // the viewer's choice and applied when the tracks arrive.
+        if (tracks.isEmpty() && engine.audioTracks().isEmpty()) {
+            scope.launch {
+                val on = !(prefs.subtitleChoice.first().on ?: systemCaptionsOn(context))
+                prefs.setSubtitles(on = on)
+                session.statusMessage = if (on) "Subtitles on" else "Subtitles off"
+                // The tracks may have landed while that was being saved.
+                session.tracksTick++
+            }
+            return
+        }
+        if (tracks.none { it.supported }) {
+            session.statusMessage = if (request.isLive) "No subtitles on this channel"
+            else "No subtitles on this title"
+            return
+        }
+        subtitlesChosen = true
+        if (shownSubtitle(tracks) != null) {
+            engine.selectTextTrack(null)
+            session.statusMessage = "Subtitles off"
+            scope.launch { prefs.setSubtitles(on = false) }
+            return
+        }
+        captionCheck = scope.launch {
+            val pick = pickSubtitle(tracks, prefs.subtitleChoice.first().language, asked = true)
+                ?: return@launch
+            engine.selectTextTrack(pick.id)
+            prefs.setSubtitles(on = true, language = pick.language)
+            session.statusMessage = "Subtitles on: ${pick.label}"
+            if (!pick.captions) return@launch
+            // Broadcast captions are offered before anyone knows whether the
+            // channel sends them. If none turn up, say so.
+            val index = session.currentIndex
+            delay(CAPTION_WAIT_MS)
+            if (session.currentIndex == index && !engine.hasShownCues &&
+                engine.textTracks().any { it.selected }
+            ) {
+                session.statusMessage = "No captions on this channel right now"
+            }
+        }
+    }
+
+    // Preferred audio language, applied once per item as soon as the stream
+    // announces its tracks (they appear a beat after it opens).
     LaunchedEffect(engine, session.currentIndex, session.pendingTuneIndex) {
         if (session.pendingTuneIndex != null) return@LaunchedEffect
         val prefAudio = prefs.preferredAudioLanguage.first()
-        val prefText = prefs.preferredSubtitleLanguage.first()
-        if (prefAudio == null && prefText == null) return@LaunchedEffect
-        var audioDone = prefAudio == null
-        var textDone = prefText == null
+        if (prefAudio == null) return@LaunchedEffect
         repeat(20) {
             delay(500)
-            if (!audioDone) {
-                val tracks = engine.audioTracks()
-                if (tracks.isNotEmpty()) {
-                    tracks.firstOrNull { languageMatches(it.language, prefAudio) }
-                        ?.takeIf { !it.selected }
-                        ?.let { engine.selectAudioTrack(it.id) }
-                    audioDone = true
-                }
+            val tracks = engine.audioTracks()
+            if (tracks.isNotEmpty()) {
+                tracks.firstOrNull { languageMatches(it.language, prefAudio) }
+                    ?.takeIf { !it.selected }
+                    ?.let { engine.selectAudioTrack(it.id) }
+                return@LaunchedEffect
             }
-            if (!textDone) {
-                val tracks = engine.textTracks()
-                if (tracks.isNotEmpty()) {
-                    tracks.firstOrNull { languageMatches(it.language, prefText) }
-                        ?.takeIf { !it.selected }
-                        ?.let { engine.selectTextTrack(it.id) }
-                    textDone = true
-                }
-            }
-            if (audioDone && textDone) return@LaunchedEffect
         }
     }
 
@@ -1144,6 +1215,7 @@ fun PlayerScreen(vm: MainViewModel, onExit: () -> Unit) {
                         session.centerArmed = false
                         session.centerLongPressFired = false
                     }
+                    PlayerKeyAction.ToggleSubtitles -> toggleSubtitles()
                     is PlayerKeyAction.Zap -> session.zap(action.delta)
                     PlayerKeyAction.ShowBanner -> session.bannerTick++
                     PlayerKeyAction.PlayPause -> {
@@ -1554,42 +1626,8 @@ fun PlayerScreen(vm: MainViewModel, onExit: () -> Unit) {
                             }
                         }
                     },
-                    // Read while the controls are up, which is the only time
-                    // the button is drawn — and re-read on every poke, so the
-                    // icon flips the moment the press lands rather than on the
-                    // next thing that happens to recompose.
-                    subtitlesOn = remember(session.interactionTick, session.currentIndex) {
-                        engine.textTracks().takeIf { it.isNotEmpty() }?.any { it.selected }
-                    },
-                    onToggleSubtitles = {
-                        val tracks = engine.textTracks()
-                        val current = tracks.firstOrNull { it.selected }
-                        if (current != null) {
-                            engine.selectTextTrack(null)
-                            // Forget the language too. Leaving it set would
-                            // turn subtitles straight back on for the next
-                            // film, which is not what turning them off means.
-                            scope.launch { prefs.setPreferredSubtitleLanguage(null) }
-                        } else {
-                            // The remembered language if this stream has it,
-                            // else simply the first — wanting subtitles at all
-                            // is the common case, and a viewer who wants a
-                            // particular language has the full list under
-                            // Options.
-                            scope.launch {
-                                val want = prefs.preferredSubtitleLanguage.first()
-                                val pick = want
-                                    ?.let { w -> tracks.firstOrNull { languageMatches(it.language, w) } }
-                                    ?: tracks.firstOrNull()
-                                pick?.let {
-                                    engine.selectTextTrack(it.id)
-                                    prefs.setPreferredSubtitleLanguage(it.language)
-                                    session.poke()
-                                }
-                            }
-                        }
-                        session.poke()
-                    },
+                    subtitlesOn = textTracks.takeIf { it.isNotEmpty() }?.let { shownSubtitle(it) != null },
+                    onToggleSubtitles = { toggleSubtitles(); session.poke() },
                     onInteraction = { session.poke() },
                 )
             }
@@ -1715,7 +1753,9 @@ fun PlayerScreen(vm: MainViewModel, onExit: () -> Unit) {
         // trapped, so the remote does nothing until BACK. Most live streams
         // carry one soundtrack and no subtitles, so this is the common case
         // and not an edge.
-        val canChooseTracks = remember(session.layer, session.currentIndex, trackTick) {
+        val canChooseTracks = remember(
+            session.layer, session.currentIndex, trackTick, session.tracksTick,
+        ) {
             engine.audioTracks().size > 1 || engine.textTracks().isNotEmpty()
         }
 
@@ -1726,11 +1766,13 @@ fun PlayerScreen(vm: MainViewModel, onExit: () -> Unit) {
         ) {
             TracksOverlay(
                 engine = engine,
+                tracksTick = session.tracksTick,
                 onAudioSelected = { track ->
                     scope.launch { prefs.setPreferredAudioLanguage(track.language) }
                 },
                 onSubtitleSelected = { track ->
-                    scope.launch { prefs.setPreferredSubtitleLanguage(track?.language) }
+                    subtitlesChosen = true
+                    scope.launch { prefs.setSubtitles(on = track != null, language = track?.language) }
                 },
             )
         }
@@ -1876,3 +1918,11 @@ fun PlayerScreen(vm: MainViewModel, onExit: () -> Unit) {
         }
     }
 }
+
+/** How long a channel gets to draw its first caption before we say it has none. */
+private const val CAPTION_WAIT_MS = 12_000L
+
+/** The TV's own "captions" accessibility switch — the answer until the viewer gives one here. */
+private fun systemCaptionsOn(context: android.content.Context): Boolean =
+    (context.getSystemService(android.content.Context.CAPTIONING_SERVICE)
+        as? android.view.accessibility.CaptioningManager)?.isEnabled == true

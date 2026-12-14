@@ -657,10 +657,25 @@ class PlayerKeyHandlerTest {
 
     @Test
     fun `unmapped keys poke the controls without being consumed`() {
-        val result = press(KeyEvent.KEYCODE_CAPTIONS)
+        val result = press(KeyEvent.KEYCODE_PROG_YELLOW)
         assertFalse(result.consumed)
         assertEquals(PlayerKeyAction.ShowControls, result.action)
-        assertFalse(press(KeyEvent.KEYCODE_CAPTIONS, layer = PlayerLayer.Guide).consumed)
+        assertFalse(press(KeyEvent.KEYCODE_PROG_YELLOW, layer = PlayerLayer.Guide).consumed)
+        assertEquals(null, press(KeyEvent.KEYCODE_PROG_YELLOW, layer = PlayerLayer.Guide).action)
+    }
+
+    @Test
+    fun `the CC key toggles subtitles, on live and on a film, bare or over the bar`() {
+        for (live in listOf(true, false)) for (layer in listOf(PlayerLayer.None, PlayerLayer.Controls)) {
+            val result = press(KeyEvent.KEYCODE_CAPTIONS, isLive = live, layer = layer)
+            assertTrue(result.consumed)
+            assertEquals(PlayerKeyAction.ToggleSubtitles, result.action)
+        }
+    }
+
+    @Test
+    fun `a held CC key toggles once, and panels keep it to themselves`() {
+        assertEquals(null, press(KeyEvent.KEYCODE_CAPTIONS, repeatCount = 1).action)
         assertEquals(null, press(KeyEvent.KEYCODE_CAPTIONS, layer = PlayerLayer.Guide).action)
     }
 }

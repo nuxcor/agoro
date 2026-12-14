@@ -56,6 +56,9 @@ internal sealed interface PlayerKeyAction {
      */
     data object OpenTracks : PlayerKeyAction
 
+    /** The remote's own CC key: subtitles on or off, no menu and no chrome. */
+    data object ToggleSubtitles : PlayerKeyAction
+
     data class Digit(val digit: Int) : PlayerKeyAction
 
     /** OK with digits collected: tune to the typed number now, skip the wait. */
@@ -305,6 +308,14 @@ internal fun playerKeyAction(
                 layer == PlayerLayer.Controls ->
                     PlayerKeyResult(consumed = false, action = PlayerKeyAction.ShowControls)
                 else -> PlayerKeyResult.Ignored
+            }
+
+        // Remotes that have a CC key used to get the transport bar for it.
+        AndroidKeyEvent.KEYCODE_CAPTIONS ->
+            when {
+                !noOverlay -> PlayerKeyResult.Ignored
+                repeatCount > 0 -> PlayerKeyResult.Swallowed
+                else -> PlayerKeyResult(true, PlayerKeyAction.ToggleSubtitles)
             }
 
         // Gated like the other zaps: from under an open menu it changed the

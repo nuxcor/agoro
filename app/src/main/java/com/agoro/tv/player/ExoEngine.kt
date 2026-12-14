@@ -19,6 +19,7 @@ import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.ui.AspectRatioFrameLayout
+import androidx.media3.ui.CaptionStyleCompat
 import androidx.media3.ui.PlayerView
 import com.agoro.tv.data.PlayableItem
 
@@ -781,6 +782,14 @@ class ExoEngine(
             if (videoSize.height > 0) noteDecodedFormat()
         }
 
+        override fun onTracksChanged(tracks: androidx.media3.common.Tracks) {
+            listener?.onTracksChanged()
+        }
+
+        override fun onCues(cueGroup: androidx.media3.common.text.CueGroup) {
+            if (cueGroup.cues.isNotEmpty()) shownCues = true
+        }
+
         override fun onPlaybackStateChanged(playbackState: Int) {
             when (playbackState) {
                 Player.STATE_BUFFERING -> {
@@ -910,6 +919,24 @@ class ExoEngine(
             player = this@ExoEngine.player
             keepScreenOn = true
             playerView = this
+            // White with a dark outline, over the picture. The stock style is
+            // a solid black slab behind every line, which covers the shot it
+            // is describing. A viewer who has set their own caption style in
+            // the TV's accessibility settings keeps it.
+            val captioning = context.getSystemService(Context.CAPTIONING_SERVICE)
+                as? android.view.accessibility.CaptioningManager
+            if (captioning?.isEnabled != true) {
+                subtitleView?.setStyle(
+                    CaptionStyleCompat(
+                        android.graphics.Color.WHITE,
+                        android.graphics.Color.TRANSPARENT,
+                        android.graphics.Color.TRANSPARENT,
+                        CaptionStyleCompat.EDGE_TYPE_OUTLINE,
+                        android.graphics.Color.BLACK,
+                        android.graphics.Typeface.DEFAULT_BOLD,
+                    )
+                )
+            }
         }
 
     override fun setScaleMode(mode: Int) {
@@ -970,6 +997,7 @@ class ExoEngine(
     override fun playAt(index: Int, startPositionMs: Long) {
         if (released || index !in items.indices) return
         this.index = index
+        shownCues = false
         clearSinkRefusal()
         resetWatchdog()
         // The first BUFFERING of a new item is a tune, not a stall: the
@@ -1101,21 +1129,37 @@ class ExoEngine(
                     // A name a viewer recognises, not the codec string: "EN •
                     // mp4a.40.2" is a MIME parameter, and on the screen it
                     // was the only thing in the app that looked like one.
-                    val label = listOfNotNull(
-                        format.label ?: format.language?.let { languageName(it) },
-                        friendlyCodec(format),
-                    ).joinToString(" • ").ifBlank { "Track ${trackIndex + 1}" }
+                    val text = trackType == C.TRACK_TYPE_TEXT
+                    val captions = text && isClosedCaption(format)
+                    val forced = text && format.selectionFlags and C.SELECTION_FLAG_FORCED != 0
+                    val language = format.language?.let { languageName(it) }
+                    val label = if (text) {
+                        subtitleLabel(language, format.label, forced, captions)
+                    } else {
+                        listOfNotNull(
+                            format.label ?: language,
+                            friendlyCodec(format),
+                        ).joinToString(" • ").ifBlank { "Track ${trackIndex + 1}" }
+                    }
                     Track(
                         id = "$groupIndex:$trackIndex",
                         label = label,
                         selected = group.isTrackSelected(trackIndex),
+                        // Only subtitles: an audio rung the device says it
+                        // can't decode may still play through FFmpeg.
+                        supported = !text || group.isTrackSupported(trackIndex),
                         language = format.language,
+                        forced = forced,
+                        captions = captions,
                     )
                 }
             }
 
     override fun audioTracks(): List<Track> = tracksOf(C.TRACK_TYPE_AUDIO)
     override fun textTracks(): List<Track> = tracksOf(C.TRACK_TYPE_TEXT)
+
+    private var shownCues = false
+    override val hasShownCues: Boolean get() = shownCues
 
     override val isForcingHighest: Boolean
         get() = trackSelector.parameters.forceHighestSupportedBitrate
@@ -1340,6 +1384,39 @@ private fun languageName(tag: String): String {
     val locale = java.util.Locale.forLanguageTag(tag)
     val name = locale.getDisplayLanguage(java.util.Locale.getDefault())
     return if (name.isBlank() || name.equals(tag, ignoreCase = true)) tag.uppercase() else name
+}
+
+private fun isClosedCaption(format: androidx.media3.common.Format): Boolean =
+    // media3 rewrites the sample type once it parses text during extraction
+    // and leaves the original in `codecs`.
+    listOf(format.sampleMimeType, format.codecs).any {
+        it == MimeTypes.APPLICATION_CEA608 || it == MimeTypes.APPLICATION_CEA708 ||
+            it == MimeTypes.APPLICATION_MP4CEA608
+    }
+
+/**
+ * "English", "English (SDH)", "English (forced)", "Captions".
+ *
+ * The language leads because it is what the list is read for. The muxer's own
+ * title used to replace it, so a film with two English tracks offered "SDH"
+ * and "Full" and left the language for the viewer to guess.
+ */
+internal fun subtitleLabel(
+    language: String?,
+    title: String?,
+    forced: Boolean,
+    captions: Boolean,
+): String {
+    val name = title?.trim()?.takeIf { it.isNotEmpty() }
+    val base = language ?: name ?: if (captions) "Captions" else "Subtitles"
+    val note = when {
+        forced -> "forced"
+        language == null || name == null || name.equals(language, ignoreCase = true) -> null
+        // The title already says the language: "English SDH" needs no prefix.
+        name.startsWith(language, ignoreCase = true) -> return name
+        else -> name
+    }
+    return if (note == null) base else "$base ($note)"
 }
 
 /**
