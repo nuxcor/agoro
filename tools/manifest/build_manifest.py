@@ -257,8 +257,32 @@ VOD_SECTIONS_FINAL = [
     ("AFRICAN_CINEMA", "African Cinema",  False),
     ("ALL_MOVIES",     "All Movies",      False),
     ("PPV",            "Events",          True),
+    ("FOREIGN",        "Other languages", True),
 ]
 SERIES_TOP_RATING = 4.5      # 4.0 put a third of the catalogue in "Top Rated"
+
+# --- the dubbed libraries ----------------------------------------------------
+# The panel carries whole German, Spanish, Italian and French libraries beside
+# the English one, and by December 2026 they were half of its films. Nothing
+# stopped them: live is gated on KEEP_REGIONS and VOD had no equivalent, while
+# merging the shelves and stripping "DE - " off the title hid what they were.
+#
+# Read off the CATEGORY, the only place the panel states a language. Films
+# carry a two-letter code, so any code but English and African is out, which
+# covers a language the panel has not added yet. Series spell the country, so
+# those are named. JOYN is a German streamer. Shelves subtitled FOR an English
+# viewer (Netflix Asia, Turkish SUB EN, "EN - ITALIAN SUB ENG") stay.
+FOREIGN_VOD = re.compile(r'^(?!EN\b|AF\b)[A-Z]{2}(?:/[A-Z]{2})?\s*-\s')
+FOREIGN_SERIES = re.compile(
+    r'^(?:GERMANY|ITALY|ESPANA|SPAIN|LATINO|BELGIUM|FRANCE|NETHERLANDS|PORTUGAL'
+    r'|BRAZIL|POLAND|SWEDEN|NORWAY|DENMARK|FINLAND|JOYN|PT/BR)\b')
+def _cat_text(n):
+    n = unicodedata.normalize('NFKD', n)
+    return ''.join(ch for ch in n if not unicodedata.combining(ch)).upper().strip()
+foreign_vod_cats = {str(c['category_id']) for c in vod_cats
+                    if FOREIGN_VOD.match(_cat_text(c['category_name']))}
+foreign_series_cats = {str(c['category_id']) for c in ser_cats
+                       if FOREIGN_SERIES.match(_cat_text(c['category_name']))}
 
 cat_vod = {}
 for c in vod_cats:
@@ -269,6 +293,7 @@ for c in vod_cats:
 
 for _cid, _v in cat_vod.items():
     _v['section'] = VOD_SECTION_MERGE.get(_v['section'], _v['section'])
+    if _cid in foreign_vod_cats: _v['section'] = 'FOREIGN'
 
 cat_ser = {str(c['category_id']): {"label": asc(c['category_name'])} for c in ser_cats}
 
@@ -358,7 +383,11 @@ def title_key(n):
     return re.sub(r'[^a-z0-9]', '', n.lower())
 
 groups = collections.defaultdict(list)
-for s in ser: groups[title_key(s['name'])].append(s)
+for s in ser:
+    # Before the fold, not after: a Spanish copy must not win the title and
+    # then be dropped, taking the English one with it.
+    if str(s.get('category_id')) in foreign_series_cats: continue
+    groups[title_key(s['name'])].append(s)
 epmap = json.load(open('dup_episodes.json')) if os.path.exists('dup_episodes.json') else {}
 scat  = {c['category_id']: asc(c['category_name']) for c in ser_cats}
 def is4k(s):
@@ -3302,6 +3331,9 @@ for st in vs:
     if sid in _vod_shelf_gone: continue                # the shelf is not carried
     sec = (cat_vod.get(str(st.get('category_id'))) or {}).get('section')
     if sec in EPISODIC: continue                      # weekly shows, not dupes
+    # Hidden by section, so no id list. It must not compete here: a German 4K
+    # copy outranked the English HD one and 494 films kept only the dub.
+    if sec == 'FOREIGN': continue
     k = _vod_key(st['name'])
     if not k: continue
     if k in _vod_best:
@@ -3327,7 +3359,8 @@ _hidden_series = {i for g in dedup.values() for i in g['hide']}
 # re-shelved them — so DROP_VOD_CATEGORY needed one to act on. Read by the app
 # as `series_drop`; see ManifestCuration.
 series_drop = [s['series_id'] for s in ser
-               if DROP_VOD_CATEGORY.search(scat.get(s.get('category_id'), ''))]
+               if DROP_VOD_CATEGORY.search(scat.get(s.get('category_id'), ''))
+               or str(s.get('category_id')) in foreign_series_cats]
 _series_gone = set(series_drop)
 series_display, series_section = {}, {}
 for s in ser:
@@ -3987,6 +4020,9 @@ manifest = {
         "note": "apply in this order, then collapse whitespace and trim ' -_|'",
     },
     "series_drop": series_drop,
+    # The same shelves by category, so a title added after this build stays out.
+    # The ids above are for installed builds that predate this field.
+    "series_drop_categories": sorted(foreign_series_cats, key=int),
     # series id -> genres the panel's own field does not carry. Merged into
     # its genre string by the app, so a show reaches both chips.
     "series_genre_add": series_genre_add,

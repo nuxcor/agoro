@@ -158,4 +158,23 @@ class ManifestAssetTest {
             offenders.isEmpty(),
         )
     }
+
+    /**
+     * The panel's German, Spanish, Italian and French libraries were half the
+     * films on screen (2026-12-15). They leave by a hidden section and by a
+     * series category list, and a rebuild that loses either brings back
+     * thousands of dubs under English-looking titles.
+     */
+    @Test
+    fun `the dubbed libraries are not carried`() {
+        assertTrue("FOREIGN" in manifest.hiddenMovieSections)
+        // DE - FILME 1940/2024 and ES - PELICULAS; then EN - DRAMA, which stays.
+        for (id in listOf("117", "128")) {
+            assertEquals("FOREIGN", manifest.categories.movies[id]?.section)
+        }
+        assertEquals("ALL_MOVIES", manifest.categories.movies["287"]?.section)
+        // GERMANY SERIE and ESPANA NETFLIX; then ENGLISH SERIES, which stays.
+        assertTrue(manifest.seriesCategoriesDropped.containsAll(listOf("209", "893")))
+        assertTrue("156" !in manifest.seriesCategoriesDropped)
+    }
 }

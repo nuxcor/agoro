@@ -195,6 +195,12 @@ data class CatalogueManifest(
      * had nowhere to say so.
      */
     @SerialName("series_drop") val seriesDrop: List<Int> = emptyList(),
+    /**
+     * Provider series categories the catalogue does not carry: the dubbed
+     * libraries. By category because an id list only knows the titles that
+     * existed when it was built, and the panel adds more every day.
+     */
+    @SerialName("series_drop_categories") val seriesDropCategories: List<String> = emptyList(),
     @SerialName("series_section") val seriesSection: Map<String, String> = emptyMap(),
     /**
      * series id -> genres the panel's own field cannot express.
@@ -321,6 +327,7 @@ data class CatalogueManifest(
     val dropped: Set<Int> by lazy { dropStreamIds.toSet() }
     val vodDropped: Set<Int> by lazy { vodDrop.toSet() }
     val seriesDropped: Set<Int> by lazy { seriesDrop.toSet() }
+    val seriesCategoriesDropped: Set<String> by lazy { seriesDropCategories.toSet() }
     val keptRegionSet: Set<String> by lazy { keptRegions.toSet() }
     val soloRegionSet: Set<String> by lazy { soloRegions.toSet() }
     val soloSharedSet: Set<String> by lazy { soloSharedSections.toSet() }
