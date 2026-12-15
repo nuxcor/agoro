@@ -5,6 +5,7 @@ import com.agoro.tv.data.ContentBundle
 import com.agoro.tv.data.LiveChannel
 import com.agoro.tv.data.ManifestCuration
 import com.agoro.tv.data.Movie
+import com.agoro.tv.data.Series
 import com.agoro.tv.data.answersTo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -397,6 +398,17 @@ class ManifestCurationTest {
         val movie = Movie(id = "m1", name = "Fight", poster = null, url = "u", categoryId = "99")
         val out = ManifestCuration.apply(ContentBundle(movies = listOf(movie)), m)
         assertTrue(out.movies.isEmpty())
+    }
+
+    @Test
+    fun `a dropped series category takes titles the id list never saw`() {
+        val m = manifest().copy(seriesDropCategories = listOf("893"))
+        val shows = listOf(
+            Series(id = "s1", name = "Doblada", poster = null, categoryId = "893", xtreamId = 1),
+            Series(id = "s2", name = "English", poster = null, categoryId = "156", xtreamId = 2),
+        )
+        val out = ManifestCuration.apply(ContentBundle(series = shows), m)
+        assertEquals(listOf("s2"), out.series.map { it.id })
     }
 
     @Test

@@ -183,6 +183,7 @@ object ManifestCuration {
         val series = ArrayList<Series>(bundle.series.size)
         for (show in bundle.series) {
             if (show.xtreamId != null && show.xtreamId in manifest.seriesDropped) continue
+            if (show.categoryId in manifest.seriesCategoriesDropped) continue
             val key = show.xtreamId?.toString()
             val section = key?.let { manifest.seriesSection[it] }
             val catId = section ?: show.categoryId
