@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T05:56:27Z",
+ "generated": "2026-12-16T17:10:40Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
@@ -285,7 +285,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-   "state": "in"
+   "state": "post"
   },
   {
    "league": "Carabao Cup",
