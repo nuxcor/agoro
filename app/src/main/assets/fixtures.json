@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T17:10:40Z",
+ "generated": "2026-12-17T00:01:23Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
@@ -297,7 +297,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Carabao Cup",
@@ -309,7 +309,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Women",
@@ -321,7 +321,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20103.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20091.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Women",
@@ -330,7 +330,7 @@
    "start": "2026-12-16T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21127.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20830.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Women",
@@ -342,7 +342,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131635.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19973.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Women",
@@ -357,7 +357,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19257.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131643.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Women",
@@ -372,7 +372,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131423.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19970.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Women",
@@ -384,7 +384,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19256.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21124.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Women",
@@ -396,7 +396,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19258.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20092.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Women",
@@ -405,7 +405,7 @@
    "start": "2026-12-16T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21685.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21128.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Women",
@@ -414,7 +414,7 @@
    "start": "2026-12-16T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20835.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21640.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "NBA",
