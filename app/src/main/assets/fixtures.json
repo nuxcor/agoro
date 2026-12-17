@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T05:47:30Z",
+ "generated": "2026-12-17T22:01:44Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
@@ -396,7 +396,7 @@
    "start": "2026-12-17T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3891.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -411,7 +411,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17856.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -423,7 +423,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -435,7 +435,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20301.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -447,7 +447,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20710.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19246.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -456,7 +456,7 @@
    "start": "2026-12-17T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21943.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -465,7 +465,7 @@
    "start": "2026-12-17T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3024.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -474,7 +474,7 @@
    "start": "2026-12-17T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7672.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/936.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -486,7 +486,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/572.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/489.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -498,7 +498,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3101.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -507,7 +507,7 @@
    "start": "2026-12-17T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2528.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -516,7 +516,7 @@
    "start": "2026-12-17T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20703.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7853.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -525,7 +525,7 @@
    "start": "2026-12-17T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20025.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -534,7 +534,7 @@
    "start": "2026-12-17T20:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/620.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -546,7 +546,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20028.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -558,7 +558,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22281.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -570,7 +570,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -582,7 +582,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2290.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Conference League",
@@ -597,7 +597,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8089.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "NBA",
