@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T05:16:03Z",
+ "generated": "2026-12-18T21:57:00Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
@@ -621,7 +621,7 @@
    "start": "2026-12-18T17:30Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Bundesliga",
@@ -636,7 +636,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Serie A",
@@ -648,7 +648,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "NBA",
