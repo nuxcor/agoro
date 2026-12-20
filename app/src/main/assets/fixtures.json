@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-20T04:55:53Z",
+ "generated": "2026-12-20T12:07:25Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
   "NFL": 31,
-  "NBA": 82,
+  "NBA": 83,
   "MLS": 1,
   "Premier League": 20,
   "La Liga": 10,
@@ -13,283 +13,13 @@
   "Ligue 1": 0,
   "Champions League": 0,
   "Europa League": 0,
-  "Conference League": 18,
-  "Carabao Cup": 1,
+  "Conference League": 0,
+  "Carabao Cup": 0,
   "FA Cup": 0,
   "Internationals": 1,
   "Women": 0
  },
  "fixtures": [
-  {
-   "league": "Carabao Cup",
-   "home": "Fleetwood Town",
-   "away": "Everton",
-   "start": "2026-12-17T20:00Z",
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3891.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "AS Monaco",
-   "away": "Lincoln Red Imps",
-   "start": "2026-12-17T20:00Z",
-   "homeAlt": [
-    "Monaco"
-   ],
-   "awayAlt": [
-    "Red Imps"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17856.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Ajax Amsterdam",
-   "away": "Getafe",
-   "start": "2026-12-17T20:00Z",
-   "homeAlt": [
-    "Ajax"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Atalanta",
-   "away": "Mj\u00e4llby AIF",
-   "start": "2026-12-17T20:00Z",
-   "awayAlt": [
-    "Mj\u00e4llby"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20301.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Borac Banja Luka",
-   "away": "Riga FC",
-   "start": "2026-12-17T20:00Z",
-   "homeAlt": [
-    "Borac"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20710.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/19246.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Braga",
-   "away": "Egnatia",
-   "start": "2026-12-17T20:00Z",
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2994.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21943.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "CSKA Sofia",
-   "away": "FC Thun",
-   "start": "2026-12-17T20:00Z",
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/10834.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3024.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "FC Lugano",
-   "away": "Sint-Truidense",
-   "start": "2026-12-17T20:00Z",
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7672.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/936.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "FC Midtjylland",
-   "away": "Hajduk Split",
-   "start": "2026-12-17T20:00Z",
-   "homeAlt": [
-    "Midtjylland"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/572.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/489.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "FC Nordsj\u00e6lland",
-   "away": "KuPS Kuopio",
-   "start": "2026-12-17T20:00Z",
-   "homeAlt": [
-    "Nordsj\u00e6lland"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3101.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "FC Twente",
-   "away": "Kairat Almaty",
-   "start": "2026-12-17T20:00Z",
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2528.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Inter D'Escaldes",
-   "away": "AGF",
-   "start": "2026-12-17T20:00Z",
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20703.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7853.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Jablonec",
-   "away": "Iberia 1999",
-   "start": "2026-12-17T20:00Z",
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7922.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20025.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "KAA Gent",
-   "away": "SK Brann",
-   "start": "2026-12-17T20:00Z",
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/620.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Kauno Zalgiris",
-   "away": "SC Freiburg",
-   "start": "2026-12-17T20:00Z",
-   "awayAlt": [
-    "Freiburg"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20028.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Pafos",
-   "away": "Heart of Midlothian",
-   "start": "2026-12-17T20:00Z",
-   "awayAlt": [
-    "Hearts"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/22281.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Panathinaikos",
-   "away": "Brighton & Hove Albion",
-   "start": "2026-12-17T20:00Z",
-   "awayAlt": [
-    "Brighton"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Red Star Belgrade",
-   "away": "Trabzonspor",
-   "start": "2026-12-17T20:00Z",
-   "homeAlt": [
-    "Red Star"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2290.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
-   "state": "post"
-  },
-  {
-   "league": "Conference League",
-   "home": "Universitatea Craiova",
-   "away": "F.C. K\u00f8benhavn",
-   "start": "2026-12-17T20:00Z",
-   "homeAlt": [
-    "Craiova"
-   ],
-   "awayAlt": [
-    "K\u00f8benhavn"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/8089.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/909.png",
-   "state": "post"
-  },
-  {
-   "league": "NBA",
-   "home": "Indiana Pacers",
-   "away": "Portland Trail Blazers",
-   "start": "2026-12-18T00:00Z",
-   "homeAlt": [
-    "Pacers"
-   ],
-   "awayAlt": [
-    "Trail Blazers"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
-   "state": "post"
-  },
-  {
-   "league": "NBA",
-   "home": "Philadelphia 76ers",
-   "away": "Dallas Mavericks",
-   "start": "2026-12-18T00:00Z",
-   "homeAlt": [
-    "76ers"
-   ],
-   "awayAlt": [
-    "Mavericks"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-   "state": "post"
-  },
-  {
-   "league": "NFL",
-   "home": "Los Angeles Chargers",
-   "away": "San Francisco 49ers",
-   "start": "2026-12-18T01:15Z",
-   "homeAlt": [
-    "Chargers"
-   ],
-   "awayAlt": [
-    "49ers"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
-   "state": "post"
-  },
-  {
-   "league": "NBA",
-   "home": "Denver Nuggets",
-   "away": "Atlanta Hawks",
-   "start": "2026-12-18T02:00Z",
-   "homeAlt": [
-    "Nuggets"
-   ],
-   "awayAlt": [
-    "Hawks"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-   "state": "post"
-  },
   {
    "league": "Serie A",
    "home": "Frosinone",
@@ -822,7 +552,7 @@
    "start": "2026-12-20T11:30Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "La Liga",
@@ -2529,6 +2259,81 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Toronto Raptors",
+   "away": "New Orleans Pelicans",
+   "start": "2026-12-29T00:30Z",
+   "homeAlt": [
+    "Raptors"
+   ],
+   "awayAlt": [
+    "Pelicans"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Boston Celtics",
+   "away": "Cleveland Cavaliers",
+   "start": "2026-12-29T01:00Z",
+   "homeAlt": [
+    "Celtics"
+   ],
+   "awayAlt": [
+    "Cavaliers"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Detroit Lions",
+   "away": "New York Giants",
+   "start": "2026-12-29T01:15Z",
+   "homeAlt": [
+    "Lions"
+   ],
+   "awayAlt": [
+    "Giants"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Phoenix Suns",
+   "away": "Golden State Warriors",
+   "start": "2026-12-29T02:00Z",
+   "homeAlt": [
+    "Suns"
+   ],
+   "awayAlt": [
+    "Warriors"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Denver Nuggets",
+   "away": "Minnesota Timberwolves",
+   "start": "2026-12-29T03:30Z",
+   "homeAlt": [
+    "Nuggets"
+   ],
+   "awayAlt": [
+    "Timberwolves"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
    "state": "pre"
   }
  ]
