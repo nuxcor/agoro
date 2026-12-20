@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T12:07:25Z",
+ "generated": "2026-12-20T17:18:33Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
@@ -552,7 +552,7 @@
    "start": "2026-12-20T11:30Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
-   "state": "in"
+   "state": "post"
   },
   {
    "league": "La Liga",
@@ -564,7 +564,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -579,7 +579,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -591,7 +591,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -603,7 +603,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Serie A",
@@ -612,7 +612,7 @@
    "start": "2026-12-20T14:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Serie A",
@@ -621,7 +621,7 @@
    "start": "2026-12-20T14:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Bundesliga",
@@ -636,7 +636,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "La Liga",
@@ -648,7 +648,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Bundesliga",
@@ -663,7 +663,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "Premier League",
@@ -675,7 +675,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "Serie A",
@@ -684,7 +684,7 @@
    "start": "2026-12-20T17:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "La Liga",
