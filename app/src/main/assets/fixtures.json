@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T05:59:56Z",
+ "generated": "2026-12-24T13:47:35Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
@@ -288,7 +288,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-   "state": "in"
+   "state": "post"
   },
   {
    "league": "NFL",
