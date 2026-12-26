@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T12:57:59Z",
+ "generated": "2026-12-26T21:47:12Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
@@ -165,7 +165,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-   "state": "in"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -174,7 +174,7 @@
    "start": "2026-12-26T15:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -186,7 +186,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -198,7 +198,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -213,7 +213,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -225,7 +225,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "NBA",
@@ -240,7 +240,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -255,7 +255,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "NBA",
@@ -270,7 +270,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "NFL",
@@ -285,7 +285,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ind.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "NBA",
