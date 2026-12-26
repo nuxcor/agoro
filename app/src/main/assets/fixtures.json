@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T05:48:46Z",
+ "generated": "2026-12-26T12:57:59Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
@@ -153,7 +153,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-   "state": "in"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -165,7 +165,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "Premier League",
