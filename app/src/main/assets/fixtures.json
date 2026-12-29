@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T07:01:02Z",
+ "generated": "2026-12-29T19:56:05Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
@@ -471,7 +471,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "Premier League",
@@ -486,7 +486,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "Premier League",
