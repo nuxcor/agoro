@@ -1,199 +1,25 @@
 {
- "generated": "2027-01-01T06:48:00Z",
+ "generated": "2027-01-02T06:03:04Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
-  "NFL": 16,
-  "NBA": 85,
+  "NFL": 32,
+  "NBA": 87,
   "MLS": 0,
-  "Premier League": 27,
-  "La Liga": 14,
-  "Serie A": 23,
-  "Bundesliga": 7,
+  "Premier League": 20,
+  "La Liga": 19,
+  "Serie A": 28,
+  "Bundesliga": 9,
   "Ligue 1": 9,
   "Champions League": 0,
   "Europa League": 0,
   "Conference League": 0,
   "Carabao Cup": 0,
-  "FA Cup": 23,
-  "Internationals": 9,
+  "FA Cup": 31,
+  "Internationals": 12,
   "Women": 0
  },
  "fixtures": [
-  {
-   "league": "Premier League",
-   "home": "Coventry City",
-   "away": "Brentford",
-   "start": "2026-12-30T19:30Z",
-   "homeAlt": [
-    "Coventry"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-   "state": "post"
-  },
-  {
-   "league": "Premier League",
-   "home": "Crystal Palace",
-   "away": "AFC Bournemouth",
-   "start": "2026-12-30T19:30Z",
-   "homeAlt": [
-    "C Palace"
-   ],
-   "awayAlt": [
-    "Bournemouth"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-   "state": "post"
-  },
-  {
-   "league": "Premier League",
-   "home": "Fulham",
-   "away": "Arsenal",
-   "start": "2026-12-30T19:30Z",
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-   "state": "post"
-  },
-  {
-   "league": "Premier League",
-   "home": "Manchester United",
-   "away": "Sunderland",
-   "start": "2026-12-30T19:30Z",
-   "homeAlt": [
-    "Man Utd"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-   "state": "post"
-  },
-  {
-   "league": "Premier League",
-   "home": "Newcastle United",
-   "away": "Nottingham Forest",
-   "start": "2026-12-30T19:30Z",
-   "homeAlt": [
-    "Newcastle"
-   ],
-   "awayAlt": [
-    "Nottm Forest"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-   "state": "post"
-  },
-  {
-   "league": "Premier League",
-   "home": "Aston Villa",
-   "away": "Liverpool",
-   "start": "2026-12-30T20:15Z",
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-   "state": "post"
-  },
-  {
-   "league": "Premier League",
-   "home": "Ipswich Town",
-   "away": "Chelsea",
-   "start": "2026-12-30T20:15Z",
-   "homeAlt": [
-    "Ipswich"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-   "state": "post"
-  },
-  {
-   "league": "NBA",
-   "home": "Detroit Pistons",
-   "away": "New Orleans Pelicans",
-   "start": "2026-12-31T00:00Z",
-   "homeAlt": [
-    "Pistons"
-   ],
-   "awayAlt": [
-    "Pelicans"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-   "state": "post"
-  },
-  {
-   "league": "NBA",
-   "home": "Toronto Raptors",
-   "away": "Washington Wizards",
-   "start": "2026-12-31T00:30Z",
-   "homeAlt": [
-    "Raptors"
-   ],
-   "awayAlt": [
-    "Wizards"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
-   "state": "post"
-  },
-  {
-   "league": "NBA",
-   "home": "Chicago Bulls",
-   "away": "Boston Celtics",
-   "start": "2026-12-31T01:00Z",
-   "homeAlt": [
-    "Bulls"
-   ],
-   "awayAlt": [
-    "Celtics"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-   "state": "post"
-  },
-  {
-   "league": "NBA",
-   "home": "Phoenix Suns",
-   "away": "Philadelphia 76ers",
-   "start": "2026-12-31T02:00Z",
-   "homeAlt": [
-    "Suns"
-   ],
-   "awayAlt": [
-    "76ers"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-   "state": "post"
-  },
-  {
-   "league": "NBA",
-   "home": "Utah Jazz",
-   "away": "New York Knicks",
-   "start": "2026-12-31T02:00Z",
-   "homeAlt": [
-    "Jazz"
-   ],
-   "awayAlt": [
-    "Knicks"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
-   "state": "post"
-  },
-  {
-   "league": "NBA",
-   "home": "Golden State Warriors",
-   "away": "Houston Rockets",
-   "start": "2026-12-31T03:00Z",
-   "homeAlt": [
-    "Warriors"
-   ],
-   "awayAlt": [
-    "Rockets"
-   ],
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
-   "state": "post"
-  },
   {
    "league": "NBA",
    "home": "Charlotte Hornets",
@@ -354,7 +180,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "NBA",
@@ -369,7 +195,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "NBA",
@@ -384,7 +210,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "NBA",
@@ -399,7 +225,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "NBA",
@@ -414,7 +240,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "NBA",
@@ -429,7 +255,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "NBA",
@@ -444,7 +270,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Serie A",
@@ -2806,6 +2632,636 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Arizona Cardinals",
+   "away": "San Francisco 49ers",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Cardinals"
+   ],
+   "awayAlt": [
+    "49ers"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Baltimore Ravens",
+   "away": "Pittsburgh Steelers",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Ravens"
+   ],
+   "awayAlt": [
+    "Steelers"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Buffalo Bills",
+   "away": "New York Jets",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Bills"
+   ],
+   "awayAlt": [
+    "Jets"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyj.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Carolina Panthers",
+   "away": "Atlanta Falcons",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Panthers"
+   ],
+   "awayAlt": [
+    "Falcons"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/car.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/atl.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Cincinnati Bengals",
+   "away": "Cleveland Browns",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Bengals"
+   ],
+   "awayAlt": [
+    "Browns"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Denver Broncos",
+   "away": "Los Angeles Chargers",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Broncos"
+   ],
+   "awayAlt": [
+    "Chargers"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Green Bay Packers",
+   "away": "Detroit Lions",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Packers"
+   ],
+   "awayAlt": [
+    "Lions"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Houston Texans",
+   "away": "Tennessee Titans",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Texans"
+   ],
+   "awayAlt": [
+    "Titans"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/hou.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ten.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Indianapolis Colts",
+   "away": "Jacksonville Jaguars",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Colts"
+   ],
+   "awayAlt": [
+    "Jaguars"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ind.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Kansas City Chiefs",
+   "away": "Las Vegas Raiders",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Chiefs"
+   ],
+   "awayAlt": [
+    "Raiders"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/kc.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Los Angeles Rams",
+   "away": "Seattle Seahawks",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Rams"
+   ],
+   "awayAlt": [
+    "Seahawks"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lar.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Minnesota Vikings",
+   "away": "Chicago Bears",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Vikings"
+   ],
+   "awayAlt": [
+    "Bears"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/min.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/chi.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "New England Patriots",
+   "away": "Miami Dolphins",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Patriots"
+   ],
+   "awayAlt": [
+    "Dolphins"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ne.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/mia.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "New Orleans Saints",
+   "away": "Tampa Bay Buccaneers",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Saints"
+   ],
+   "awayAlt": [
+    "Buccaneers"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/no.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/tb.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "New York Giants",
+   "away": "Philadelphia Eagles",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Giants"
+   ],
+   "awayAlt": [
+    "Eagles"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/phi.png",
+   "state": "pre"
+  },
+  {
+   "league": "NFL",
+   "home": "Washington Commanders",
+   "away": "Dallas Cowboys",
+   "start": "2027-01-10T05:00Z",
+   "homeAlt": [
+    "Commanders"
+   ],
+   "awayAlt": [
+    "Cowboys"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/dal.png",
+   "state": "pre"
+  },
+  {
+   "league": "Internationals",
+   "home": "South Korea",
+   "away": "Yemen",
+   "start": "2027-01-10T10:30Z",
+   "homeAlt": [
+    "Korea Republic"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/countries/500/kors.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/countries/500/yem.png",
+   "state": "post"
+  },
+  {
+   "league": "Serie A",
+   "home": "Como",
+   "away": "Lazio",
+   "start": "2027-01-10T11:30Z",
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
+   "state": "pre"
+  },
+  {
+   "league": "FA Cup",
+   "home": "Coventry City",
+   "away": "Barrow",
+   "start": "2027-01-10T12:00Z",
+   "homeAlt": [
+    "Coventry"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/642.png",
+   "state": "pre"
+  },
+  {
+   "league": "La Liga",
+   "home": "Alav\u00e9s",
+   "away": "Real Sociedad",
+   "start": "2027-01-10T13:00Z",
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+   "state": "pre"
+  },
+  {
+   "league": "FA Cup",
+   "home": "Mansfield Town",
+   "away": "Tottenham Hotspur",
+   "start": "2027-01-10T13:30Z",
+   "homeAlt": [
+    "Mansfield"
+   ],
+   "awayAlt": [
+    "Spurs"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+   "state": "pre"
+  },
+  {
+   "league": "Internationals",
+   "home": "Tajikistan",
+   "away": "Iraq",
+   "start": "2027-01-10T13:30Z",
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/countries/500/tjk.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/countries/500/irq.png",
+   "state": "post"
+  },
+  {
+   "league": "Serie A",
+   "home": "Fiorentina",
+   "away": "Lecce",
+   "start": "2027-01-10T14:00Z",
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+   "state": "pre"
+  },
+  {
+   "league": "Serie A",
+   "home": "Parma",
+   "away": "Venezia",
+   "start": "2027-01-10T14:00Z",
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
+   "state": "pre"
+  },
+  {
+   "league": "Bundesliga",
+   "home": "Werder Bremen",
+   "away": "1. FC Union Berlin",
+   "start": "2027-01-10T14:30Z",
+   "homeAlt": [
+    "Bremen"
+   ],
+   "awayAlt": [
+    "Union Berlin"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
+   "state": "pre"
+  },
+  {
+   "league": "FA Cup",
+   "home": "Brentford",
+   "away": "Hull City",
+   "start": "2027-01-10T14:30Z",
+   "awayAlt": [
+    "Hull"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+   "state": "pre"
+  },
+  {
+   "league": "FA Cup",
+   "home": "Grimsby Town",
+   "away": "Reading",
+   "start": "2027-01-10T14:30Z",
+   "homeAlt": [
+    "Grimsby"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/386.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/338.png",
+   "state": "pre"
+  },
+  {
+   "league": "FA Cup",
+   "home": "Norwich City",
+   "away": "Derby County",
+   "start": "2027-01-10T14:30Z",
+   "awayAlt": [
+    "Derby"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+   "state": "pre"
+  },
+  {
+   "league": "FA Cup",
+   "home": "Preston North End",
+   "away": "West Ham United",
+   "start": "2027-01-10T14:30Z",
+   "homeAlt": [
+    "Preston"
+   ],
+   "awayAlt": [
+    "West Ham"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+   "state": "pre"
+  },
+  {
+   "league": "FA Cup",
+   "home": "West Bromwich Albion",
+   "away": "Stoke City",
+   "start": "2027-01-10T14:30Z",
+   "homeAlt": [
+    "West Brom"
+   ],
+   "awayAlt": [
+    "Stoke"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
+   "state": "pre"
+  },
+  {
+   "league": "Internationals",
+   "home": "United Arab Emirates",
+   "away": "Bosnia-Herzegovina",
+   "start": "2027-01-10T14:30Z",
+   "homeAlt": [
+    "UAE"
+   ],
+   "awayAlt": [
+    "Bosnia-Herz"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/countries/500/uae.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/countries/500/bih.png",
+   "state": "pre"
+  },
+  {
+   "league": "La Liga",
+   "home": "Espanyol",
+   "away": "Real Betis",
+   "start": "2027-01-10T15:15Z",
+   "awayAlt": [
+    "Betis"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+   "state": "pre"
+  },
+  {
+   "league": "La Liga",
+   "home": "Valencia",
+   "away": "M\u00e1laga",
+   "start": "2027-01-10T15:15Z",
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+   "state": "pre"
+  },
+  {
+   "league": "Bundesliga",
+   "home": "Hamburg SV",
+   "away": "Bayer Leverkusen",
+   "start": "2027-01-10T16:30Z",
+   "homeAlt": [
+    "Hamburg"
+   ],
+   "awayAlt": [
+    "Leverkusen"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+   "state": "pre"
+  },
+  {
+   "league": "FA Cup",
+   "home": "Chelsea",
+   "away": "Manchester United",
+   "start": "2027-01-10T16:30Z",
+   "awayAlt": [
+    "Man Utd"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+   "state": "pre"
+  },
+  {
+   "league": "Serie A",
+   "home": "Torino",
+   "away": "Atalanta",
+   "start": "2027-01-10T17:00Z",
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+   "state": "pre"
+  },
+  {
+   "league": "La Liga",
+   "home": "Athletic Club",
+   "away": "Villarreal",
+   "start": "2027-01-10T17:30Z",
+   "homeAlt": [
+    "Athletic"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+   "state": "pre"
+  },
+  {
+   "league": "Serie A",
+   "home": "Internazionale",
+   "away": "Juventus",
+   "start": "2027-01-10T19:45Z",
+   "homeAlt": [
+    "Inter Milan"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+   "state": "pre"
+  },
+  {
+   "league": "La Liga",
+   "home": "Osasuna",
+   "away": "Barcelona",
+   "start": "2027-01-10T20:00Z",
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Atlanta Hawks",
+   "away": "San Antonio Spurs",
+   "start": "2027-01-10T20:00Z",
+   "homeAlt": [
+    "Hawks"
+   ],
+   "awayAlt": [
+    "Spurs"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Detroit Pistons",
+   "away": "Utah Jazz",
+   "start": "2027-01-10T23:00Z",
+   "homeAlt": [
+    "Pistons"
+   ],
+   "awayAlt": [
+    "Jazz"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Memphis Grizzlies",
+   "away": "Dallas Mavericks",
+   "start": "2027-01-10T23:00Z",
+   "homeAlt": [
+    "Grizzlies"
+   ],
+   "awayAlt": [
+    "Mavericks"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Miami Heat",
+   "away": "New Orleans Pelicans",
+   "start": "2027-01-10T23:00Z",
+   "homeAlt": [
+    "Heat"
+   ],
+   "awayAlt": [
+    "Pelicans"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Orlando Magic",
+   "away": "Oklahoma City Thunder",
+   "start": "2027-01-10T23:00Z",
+   "homeAlt": [
+    "Magic"
+   ],
+   "awayAlt": [
+    "Thunder"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Toronto Raptors",
+   "away": "Philadelphia 76ers",
+   "start": "2027-01-10T23:00Z",
+   "homeAlt": [
+    "Raptors"
+   ],
+   "awayAlt": [
+    "76ers"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Phoenix Suns",
+   "away": "Chicago Bulls",
+   "start": "2027-01-11T00:00Z",
+   "homeAlt": [
+    "Suns"
+   ],
+   "awayAlt": [
+    "Bulls"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+   "state": "pre"
+  },
+  {
+   "league": "NBA",
+   "home": "Sacramento Kings",
+   "away": "Charlotte Hornets",
+   "start": "2027-01-11T02:00Z",
+   "homeAlt": [
+    "Kings"
+   ],
+   "awayAlt": [
+    "Hornets"
+   ],
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
    "state": "pre"
   }
  ]
