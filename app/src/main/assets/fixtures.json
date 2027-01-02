@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T06:03:04Z",
+ "generated": "2027-01-02T13:38:07Z",
  "source": "site.api.espn.com",
  "days": 8,
  "counts": {
@@ -279,7 +279,7 @@
    "start": "2027-01-02T11:30Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Premier League",
@@ -294,7 +294,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "La Liga",
@@ -309,7 +309,7 @@
    ],
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-   "state": "pre"
+   "state": "in"
   },
   {
    "league": "Serie A",
@@ -336,7 +336,7 @@
    "start": "2027-01-02T15:00Z",
    "homeLogo": "https://a.espncdn.com/i/teamlogos/countries/500/ksa.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/countries/500/jor.png",
-   "state": "pre"
+   "state": "post"
   },
   {
    "league": "Premier League",
